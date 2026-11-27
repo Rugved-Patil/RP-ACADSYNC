@@ -15,27 +15,29 @@ Operating on a local-first **SQLite (WAL mode)** architecture paired with a resp
 
 ---
 
-## 🏛️ Project Lineage & Final Year Capstone Origin
+## 🏛️ Project Background & Origins
 
 > [!NOTE]
-> **Built upon the Final Year Engineering Project**:  
-> **RP-ACADSYNC** is an advanced, production-grade evolution and architectural rewrite of the original final year capstone project:  
-> 🔗 **Original Legacy Repository**: [https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git](https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git)
+> **Origins as a Final-Year Academic Capstone**:  
+> ACADSYNC was originally conceived and developed as a collaborative final-year academic project, utilizing cloud-hosted services (Supabase) for its backend and database layer:  
+> 🔗 **Original Project Repository**: [https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git](https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git)
 
-### The Evolution: Prototype to Production System
-While the original project explored core concepts of automated academic scheduling, this updated version represents a complete architectural overhaul designed for real-world institutional deployment:
+### Transition to a Standalone, Local-First Architecture
+Following the completion of the original academic project, this repository was created to ensure the long-term preservation, portability, and frictionless demonstration of the ACADSYNC platform. By transitioning from external cloud-hosted services to a self-contained, local-first architecture (SQLite with WAL mode and native Node.js), this version ensures the entire platform can be cloned, explored, and executed locally without external service dependencies or configuration overhead.
 
-| Feature Dimension | Legacy Project ([RP-ACADSYNC_Old](https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git)) | Modern RP-ACADSYNC (Current Version) |
+This repository serves as an accessible, reproducible, and refined representation of the ACADSYNC scheduling system:
+
+| Architectural Dimension | Original Capstone Implementation ([RP-ACADSYNC_Old](https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git)) | Standalone RP-ACADSYNC (Current Version) |
 | :--- | :--- | :--- |
-| **Scheduling Engine** | Basic heuristic / initial scheduling scripts | **Memetic Genetic Algorithm (GA)** with local repair, 0 hard collisions, rotational batch concurrency, and mid-day gap minimization |
-| **Laboratory Architecture** | Generic lab allocation | **Synchronous Parallel Multi-Batch Routing** (`Batch A`, `Batch B`, `Batch C`) across specialized labs with 1-credit & multi-credit duration support |
-| **Room Constraints** | Basic room assignments | **Intelligent Routing**: Class `Default_Room` lecture hall affinity + subject-specific `Allowed_Rooms` routing |
-| **Database Architecture** | Legacy setup / external DB dependencies | Standalone, zero-config **SQLite with WAL mode (`better-sqlite3`)** and atomic transactional integrity |
-| **Security & Auth** | Basic credentials | **Production-grade RBAC** with `scrypt` cryptographic password hashing, per-user salts, and signed `HMAC-SHA256` session tokens |
+| **Architecture & Database** | Cloud-hosted backend & external managed database (Supabase) | Fully self-contained, zero-config **SQLite with WAL mode (`better-sqlite3`)** with local atomic transactions |
+| **Scheduling Engine** | Baseline scheduling logic & heuristic rules | **Memetic Genetic Algorithm (GA)** with local repair, 0 hard collisions, rotational batch concurrency, and mid-day gap minimization |
+| **Laboratory Architecture** | Standard laboratory scheduling | **Synchronous Parallel Multi-Batch Routing** (`Batch A`, `Batch B`, `Batch C`) across specialized labs with flexible credit durations |
+| **Room Constraints** | General room assignments | **Intelligent Allocation**: Class `Default_Room` lecture hall affinity + subject-specific `Allowed_Rooms` routing |
+| **Security & Auth** | External cloud auth provider | **Native RBAC** with `scrypt` cryptographic password hashing, per-user salts, and signed `HMAC-SHA256` session tokens |
 | **AI Assistant** | Static / rule-based helpers | **Google Gemini 3.6 Flash Sidecar** (`Python`) with dynamic SQLite schema and timetable context injection |
-| **User Interface** | Basic dashboard | **Artisan UI (React 18 + Tailwind + Radix UI)** with **8 curated HSL palettes**, light/dark modes, and a modern calendar favicon |
-| **Data Interoperability** | Disjointed spreadsheets | **Idempotent Master CSV Bulk Importer & Exporter** (`college_master_import.csv`) with full relational roundtrip fidelity |
-| **Verification & Testing** | Minimal or manual testing | **40 Automated Unit & Integration Tests** spanning GA convergence, security, CRUD, importers, and schedule overrides |
+| **User Interface** | Initial capstone interface | **Artisan UI (React 18 + Tailwind + Radix UI)** with **8 curated HSL palettes**, light/dark modes, and a modern calendar favicon |
+| **Data Interoperability** | Basic data tables | **Idempotent Master CSV Bulk Importer & Exporter** (`college_master_import.csv`) with full relational roundtrip fidelity |
+| **Verification & Testing** | Manual / exploratory verification | **40 Automated Unit & Integration Tests** spanning GA convergence, security, CRUD, importers, and schedule overrides |
 
 ---
 
@@ -240,6 +242,6 @@ Detailed institutional guides and architectural specifications are located in [`
 
 ## 📄 License & Attribution
 
-* **Author**: Developed by **Rugved Patil**
-* **Project Lineage**: Built upon and evolved from the Final Year Engineering Project ([RP-ACADSYNC_Old](https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git)).
+* **Author**: Developed & maintained by **Rugved Patil**
+* **Project Lineage**: Adapted and evolved from the collaborative final-year academic project ([RP-ACADSYNC_Old](https://github.com/Rugved-Patil/RP-ACADSYNC_Old.git)).
 * **License**: For academic, institutional, and research evaluation.
